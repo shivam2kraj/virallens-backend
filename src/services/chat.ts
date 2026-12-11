@@ -63,14 +63,14 @@ Rules:
 11. If the question is ambiguous, ask for clarification.
 `;
 
-const FALLBACK_CHAT_MODEL = 'gemini-2.5-flash';
+const FALLBACK_CHAT_MODEL = 'gemini-3.5-flash-lite';
 
 function getChatModel(): string {
   const configuredModel = process.env.AI_CHAT_MODEL?.trim();
 
   if (
     !configuredModel ||
-    configuredModel === 'gemini-3.5-flash-lite'
+    configuredModel === 'gemini-2.5-flash'
   ) {
     return FALLBACK_CHAT_MODEL;
   }

@@ -31,7 +31,7 @@ The API starts on `http://localhost:4000` by default.
 | `NODE_ENV` | Runtime environment |
 | `FRONTEND_URL` | Allowed frontend origin |
 | `AI_BASE_URL` | Optional OpenAI-compatible API base URL |
-| `AI_CHAT_MODEL` | Optional chat model override |
+| `AI_CHAT_MODEL` | Optional chat model override; defaults to `gemini-3.5-flash-lite` |
 | `AI_EMBED_MODEL` | Optional embedding model override |
 
 ## Commands
