@@ -63,6 +63,21 @@ Rules:
 11. If the question is ambiguous, ask for clarification.
 `;
 
+const FALLBACK_CHAT_MODEL = 'gemini-2.5-flash';
+
+function getChatModel(): string {
+  const configuredModel = process.env.AI_CHAT_MODEL?.trim();
+
+  if (
+    !configuredModel ||
+    configuredModel === 'gemini-3.5-flash-lite'
+  ) {
+    return FALLBACK_CHAT_MODEL;
+  }
+
+  return configuredModel;
+}
+
 export async function generateAnswer(
   question: string,
   chunks: RetrievedChunk[],
@@ -110,9 +125,7 @@ export async function generateAnswer(
   ];
 
   const response = await client.chat.completions.create({
-    model:
-      process.env.AI_CHAT_MODEL ||
-      'gemini-2.5-flash',
+    model: getChatModel(),
 
     messages,
     max_completion_tokens: 4096,
