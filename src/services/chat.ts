@@ -141,31 +141,6 @@ export async function generateAnswer(
     };
   }
 
-  // Validate citation numbers
-  const citationNumbers = Array.from(
-    answer.matchAll(/\[Source\s+(\d+)\]/gi)
-  ).map((match) => Number(match[1]));
-
-  const hasInvalidCitation = citationNumbers.some(
-    (number) => number < 1 || number > chunks.length
-  );
-
-  if (hasInvalidCitation) {
-    return {
-      answer:
-        'I could not verify the sources for this answer. Please try rephrasing your question.',
-      sources: [],
-    };
-  }
-
-  if (citationNumbers.length === 0) {
-    return {
-      answer:
-        'I could not find sufficient cited evidence to provide an answer.',
-      sources: [],
-    };
-  }
-
   // Preserve the original order so [Source N]
   // always matches sources[N - 1].
   const sources: ChatResult['sources'] = chunks.map(
