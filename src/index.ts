@@ -11,10 +11,16 @@ import chatRoutes from './routes/chat';
 
 const app = express();
 
+const configuredFrontendUrl = process.env.FRONTEND_URL?.trim();
+const frontendOrigin = (
+  configuredFrontendUrl ||
+  'https://virallens-frontend-three.vercel.app'
+).replace(/\/+$/, '');
+
 // CORS — only allow the configured frontend origin
 app.use(
   cors({
-    origin: process.env.FRONTEND_URL ?? 'https://virallens-frontend-three.vercel.app/',
+    origin: frontendOrigin,
     credentials: true,
   })
 );
