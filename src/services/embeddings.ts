@@ -27,11 +27,13 @@ interface GeminiBatchResponse {
 }
 
 function getApiKey(): string {
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey =
+    process.env.GEMINI_API_KEY ||
+    process.env.OPENAI_API_KEY;
 
   if (!apiKey) {
     throw new Error(
-      'GEMINI_API_KEY environment variable is required'
+      'GEMINI_API_KEY or OPENAI_API_KEY environment variable is required'
     );
   }
 

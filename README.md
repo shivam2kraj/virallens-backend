@@ -25,7 +25,8 @@ The API starts on `http://localhost:4000` by default.
 |---|---|
 | `DATABASE_URL` | PostgreSQL connection string |
 | `JWT_SECRET` | Secret used to sign authentication tokens |
-| `OPENAI_API_KEY` | OpenAI API key |
+| `GEMINI_API_KEY` | Gemini API key |
+| `OPENAI_API_KEY` | Legacy alias for the Gemini API key |
 | `PORT` | API port; defaults to `4000` |
 | `NODE_ENV` | Runtime environment |
 | `FRONTEND_URL` | Allowed frontend origin |

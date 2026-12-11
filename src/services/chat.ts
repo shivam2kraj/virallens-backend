@@ -5,10 +5,14 @@ let _client: OpenAI | null = null;
 
 function getClient(): OpenAI {
   if (!_client) {
-    const apiKey = process.env.GEMINI_API_KEY;
+    const apiKey =
+      process.env.GEMINI_API_KEY ||
+      process.env.OPENAI_API_KEY;
 
     if (!apiKey) {
-      throw new Error('GEMINI_API_KEY not configured');
+      throw new Error(
+        'GEMINI_API_KEY or OPENAI_API_KEY not configured'
+      );
     }
 
     _client = new OpenAI({
@@ -108,7 +112,7 @@ export async function generateAnswer(
   const response = await client.chat.completions.create({
     model:
       process.env.AI_CHAT_MODEL ||
-      'gemini-3.5-flash-lite',
+      'gemini-2.5-flash',
 
     messages,
     max_completion_tokens: 4096,
